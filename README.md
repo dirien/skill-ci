@@ -80,6 +80,7 @@ The controller, runner, sandbox image and chart always share one version. [deplo
 | [docs/reference-stack.md](docs/reference-stack.md) | The Pulumi reference stack on DOKS in `infra/` |
 | [docs/releasing.md](docs/releasing.md) | Releases, published artifacts, the Helm chart, CI |
 | [docs/design-notes.md](docs/design-notes.md) | Why things are built the way they are |
+| [docs/hurdle.md](docs/hurdle.md) | Proposal: how the Hurdle eval framework could fit next to SkillEvaluator, the options and a recommendation |
 | [docs/dependency-licenses.md](docs/dependency-licenses.md) | Licenses of the shipped and installed third-party components, and the ones outside the CNCF allowlist |
 | [CONTRACT.md](CONTRACT.md) | The specification: names, CRDs, the runner Job contract, statistics, policy, metrics |
 | [deploy/README.md](deploy/README.md) | Step-by-step install on your own cluster with Helm and kubectl |
