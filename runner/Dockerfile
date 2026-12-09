@@ -11,8 +11,8 @@ ARG KUBERNETES_VERSION=37.0.3
 # crashing scanner leaves the run "incomplete". Bandit and pip-audit come with its [security] extra.
 ARG GITLEAKS_VERSION=8.30.1
 ARG GITLEAKS_SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-ARG SKILLSPECTOR_VERSION=v2.12.0
-ARG SKILLSPECTOR_COMMIT=c7958a3268d9498644b22edb75d0f051bbc8cbfc
+ARG SKILLSPECTOR_VERSION=v2.13.7
+ARG SKILLSPECTOR_COMMIT=c323ad4c43e3c8f2de051572cc25b2711d11e648
 ARG SEMGREP_VERSION=1.187.0
 ARG BANDIT_VERSION=1.9.4
 ARG PIP_AUDIT_VERSION=2.10.1
@@ -36,7 +36,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git curl patch 
  && rm /tmp/oras.tgz /tmp/gitleaks.tgz /tmp/hubble.tgz
 
 # SkillSpector and Semgrep pin conflicting click versions, so each gets its own virtualenv.
-# SkillEvaluator finds both on PATH. SkillSpector is pinned to the v2.12.0 commit.
+# SkillEvaluator finds both on PATH. SkillSpector is pinned to the v2.13.7 commit.
 RUN python -m venv /opt/skillspector \
  && /opt/skillspector/bin/pip install --no-cache-dir "git+https://github.com/NVIDIA/SkillSpector.git@${SKILLSPECTOR_COMMIT}" \
  && ln -s /opt/skillspector/bin/skillspector /usr/local/bin/skillspector \

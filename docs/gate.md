@@ -12,7 +12,7 @@ The runner evaluates every skill version through all three SkillEvaluator tiers 
 
 Two patch hunks make that possible: `validate --catalog`, and the sandbox size (`SANDBOX_CPUS`, `SANDBOX_MEMORY_MB`) reaching the sandbox environment as `HARBOR_SANDBOX_CPUS` and `HARBOR_SANDBOX_MEMORY_MB`, because `validate` has no `--override-cpus`.
 
-Tier 1 is only trustworthy with its scanners, so the runner image pins them: Gitleaks 8.30.1 (binary, sha256-checked), SkillSpector v2.12.0 and Semgrep 1.187.0 (each in its own virtualenv, because they pin conflicting click versions), Bandit 1.9.4 and pip-audit 2.10.1 (SkillEvaluator's `security` extra). Without them SkillEvaluator marks Tier 1 `incomplete`. Tier 2 needs an embeddings provider, and Anthropic has none: put an `openai` key into the Secret `llm-keys`, or Tier 2 reports `incomplete`.
+Tier 1 is only trustworthy with its scanners, so the runner image pins them: Gitleaks 8.30.1 (binary, sha256-checked), SkillSpector v2.13.7 and Semgrep 1.187.0 (each in its own virtualenv, because they pin conflicting click versions), Bandit 1.9.4 and pip-audit 2.10.1 (SkillEvaluator's `security` extra). Without them SkillEvaluator marks Tier 1 `incomplete`. Tier 2 needs an embeddings provider, and Anthropic has none: put an `openai` key into the Secret `llm-keys`, or Tier 2 reports `incomplete`.
 
 The profile is SkillEvaluator's built-in `external`, the only one it ships. For skills published to an internal platform it asks for nothing the sample skills lack (a `Name <email>` author, a permissive license, no blocked licenses) and keeps license findings blocking. Override it with `TIER1_PROFILE` on the runner.
 

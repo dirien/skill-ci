@@ -111,7 +111,7 @@ None of them is in the controller binary or any image. MPL-2.0 and CC0-1.0 are o
 | [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | 0.6.0 | cloned at build time and patched with `skillevaluator-patch/`; its LICENSE, NOTICE and THIRD_PARTY_NOTICES.md are in `/opt/skillevaluator` | Apache-2.0 |
 | [Harbor framework](https://github.com/harbor-framework/harbor) | 0.24.0 | PyPI, a dependency of `harbor-agent-sandbox` and SkillEvaluator | Apache-2.0 |
 | harbor-agent-sandbox (this repository) | 0.1.0 | built from `harbor-agent-sandbox/` | Apache-2.0 |
-| [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) | 2.12.0 | pip from Git at a pinned commit, own virtualenv `/opt/skillspector` | Apache-2.0 |
+| [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) | 2.13.7 | pip from Git at a pinned commit, own virtualenv `/opt/skillspector` | Apache-2.0 |
 | [Semgrep CE](https://github.com/semgrep/semgrep) | 1.187.0 | PyPI, own virtualenv `/opt/semgrep` | LGPL-2.1-or-later |
 | Bandit, pip-audit | 1.9.4, 2.10.1 | PyPI | Apache-2.0 |
 | kubernetes (Python client) | 37.0.3 | PyPI | Apache-2.0 |
