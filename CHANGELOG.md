@@ -11,6 +11,7 @@ All notable changes to skill-ci. The controller, runner, sandbox image and Helm 
   - kube-prometheus-stack chart 93.11.0, Prometheus Operator 0.95.2 (was 92.10.1, operator 0.94.1). Helm does not upgrade the operator CRDs: on a cluster that runs the stack already, apply the 0.95.2 CRDs before the upgrade (`deploy/README.md`, step 5).
   - ORAS toolbox image v1.4.0 (was v1.3.0).
   - curl image of the toolbox and the Harbor setup Job 8.23.0 (was 8.14.1).
+  - Runner image: ORAS 1.4.0 (was 1.3.0).
 
 ## [0.12.1](https://github.com/dirien/skill-ci/releases/tag/v0.12.1) (2026-11-24)
 

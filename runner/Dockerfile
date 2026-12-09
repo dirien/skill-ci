@@ -4,8 +4,8 @@
 FROM python:3.12.16-slim-bookworm
 
 ARG SKILLEVALUATOR_VERSION=v0.6.0
-ARG ORAS_VERSION=1.3.0
-ARG ORAS_SHA256=6cdc692f929100feb08aa8de584d02f7bcc30ec7d88bc2adc2054d782db57c64
+ARG ORAS_VERSION=1.4.0
+ARG ORAS_SHA256=d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1
 ARG KUBERNETES_VERSION=37.0.1
 # Tier 1 scanners. SkillEvaluator needs all of them on PATH for trustworthy evidence: a missing or
 # crashing scanner leaves the run "incomplete". Bandit and pip-audit come with its [security] extra.

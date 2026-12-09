@@ -116,7 +116,7 @@ None of them is in the controller binary or any image. MPL-2.0 and CC0-1.0 are o
 | Bandit, pip-audit | 1.9.4, 2.10.1 | PyPI | Apache-2.0 |
 | kubernetes (Python client) | 37.0.1 | PyPI | Apache-2.0 |
 | litellm | 1.93.2 | PyPI, a SkillEvaluator dependency | MIT |
-| [ORAS](https://github.com/oras-project/oras) | 1.3.0 | release binary, checksum-verified | Apache-2.0 |
+| [ORAS](https://github.com/oras-project/oras) | 1.4.0 | release binary, checksum-verified | Apache-2.0 |
 | [Gitleaks](https://github.com/gitleaks/gitleaks) | 8.30.1 | release binary, checksum-verified | MIT |
 
 The 126 distributions in the system environment are almost all Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC or PSF-2.0. The exceptions are certifi, pathspec, tqdm and regex (see the summary). The 67 distributions in `/opt/skillspector` add orjson, regex, certifi and numpy (with its bundled libraries). The 67 in `/opt/semgrep` add Semgrep and certifi; peewee (MIT) and face (BSD-3-Clause) declare no license field and were checked from their license files; glom declares only the classifier "BSD License".
