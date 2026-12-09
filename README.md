@@ -59,7 +59,7 @@ kubectl -n skill-ci get skillevals
 | skill-ci runner | One Job per SkillEval: ORAS pull, SkillEvaluator Tier 1, 2 and 3, per-trial scores, report upload | 0.12.1 |
 | skill-ci sandbox image | The image every trial sandbox starts from: Python, the verifier packages, and the Claude Code, Codex and OpenCode CLIs at their pins | 0.12.1 |
 | [goharbor](https://goharbor.io) | Stores skills as OCI artifacts, sends `PUSH_ARTIFACT` webhooks | 2.15.5 (chart 1.19.5) |
-| [ORAS](https://oras.land) | Pushes, pulls and tags skills | 1.3.0 |
+| [ORAS](https://oras.land) | Pushes, pulls and tags skills | 1.4.0 |
 | [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | Live with/without-skill runs, lift scoring | 0.6.0 + [patch](skillevaluator-patch/) |
 | [Harbor framework](https://harborframework.com) | Runs agent trials | 0.24.0 (pinned by SkillEvaluator) |
 | [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | One sandbox per trial, warm pools | v1.0.12 |

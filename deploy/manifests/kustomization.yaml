@@ -7,6 +7,6 @@ resources:
   - toolbox.yaml
 images:
   - name: ghcr.io/oras-project/oras
-    newTag: v1.3.0
+    newTag: v1.4.0
   - name: curlimages/curl
     newTag: "8.14.1"
