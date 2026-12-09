@@ -21,7 +21,7 @@ skill-ci runs on any conformant Kubernetes cluster. The Pulumi program in [infra
 
 - Kubernetes 1.30 or newer for the full install in [deploy/README.md](deploy/README.md). The controller chart itself declares `kubeVersion: >=1.27.0-0`. The reference DOKS cluster runs the newest 1.36 patch release.
 - [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) v1.0.12, CRDs and controller, installed from its `sandbox-with-extensions.yaml` release manifest. Without the extensions CRDs (`SandboxTemplate`, `SandboxWarmPool`, `SandboxClaim`) every trial starts a bare `Sandbox` instead of a warm pod.
-- A Harbor (goharbor) registry that the controller and the runner Jobs can reach, with a project `skills` and a `PUSH_ARTIFACT` webhook policy pointing at the controller. The defaults assume Harbor in the cluster at `http://harbor.harbor.svc.cluster.local` (`controller.harborUrl`). [deploy/README.md](deploy/README.md) installs Harbor chart 1.19.4 and a Job that creates the project and the webhook.
+- A Harbor (goharbor) registry that the controller and the runner Jobs can reach, with a project `skills` and a `PUSH_ARTIFACT` webhook policy pointing at the controller. The defaults assume Harbor in the cluster at `http://harbor.harbor.svc.cluster.local` (`controller.harborUrl`). [deploy/README.md](deploy/README.md) installs Harbor chart 1.19.5 and a Job that creates the project and the webhook.
 - In the controller namespace: the Secrets `harbor-credentials`, `harbor-pull`, `harbor-webhook` (optional) and `llm-keys`, and the model list ConfigMap `skill-ci-models`. `llm-keys` needs at least the key `anthropic`, because Anthropic is the judge of every run. Keys for OpenAI, OpenRouter, Ollama Cloud and NVIDIA are optional and add Codex and OpenCode models.
 - Outbound internet access from the nodes to GHCR and the LLM APIs. All images are public on GHCR, and nothing builds images in the cluster.
 - Optional: [Cilium](https://cilium.io) as the CNI, for the network modes `none` and `allowlist`. Without it only `full` runs (the internet, never the cluster), and a skill that asks for another mode fails with a message that says so. See [CONTRACT.md, "Network modes"](CONTRACT.md).
@@ -58,7 +58,7 @@ kubectl -n skill-ci get skillevals
 | skill-ci controller | Receives pushes, watches the model list, runs SkillEvals as Jobs, moves `beta` and `stable` | 0.12.1 (chart `charts/skill-ci-controller`) |
 | skill-ci runner | One Job per SkillEval: ORAS pull, SkillEvaluator Tier 1, 2 and 3, per-trial scores, report upload | 0.12.1 |
 | skill-ci sandbox image | The image every trial sandbox starts from: Python, the verifier packages, and the Claude Code, Codex and OpenCode CLIs at their pins | 0.12.1 |
-| [goharbor](https://goharbor.io) | Stores skills as OCI artifacts, sends `PUSH_ARTIFACT` webhooks | 2.15.4 (chart 1.19.4) |
+| [goharbor](https://goharbor.io) | Stores skills as OCI artifacts, sends `PUSH_ARTIFACT` webhooks | 2.15.5 (chart 1.19.5) |
 | [ORAS](https://oras.land) | Pushes, pulls and tags skills | 1.3.0 |
 | [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | Live with/without-skill runs, lift scoring | 0.6.0 + [patch](skillevaluator-patch/) |
 | [Harbor framework](https://harborframework.com) | Runs agent trials | 0.24.0 (pinned by SkillEvaluator) |
