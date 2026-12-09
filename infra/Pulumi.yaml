@@ -17,7 +17,7 @@ config:
     default: v1.4.0
   curlVersion:
     type: string
-    default: 8.14.1
+    default: 8.23.0
   kubePrometheusStackVersion:
     type: string
     default: 93.11.0

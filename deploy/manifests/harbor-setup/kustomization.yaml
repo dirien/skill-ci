@@ -7,4 +7,4 @@ resources:
   - job.yaml
 images:
   - name: curlimages/curl
-    newTag: "8.14.1"
+    newTag: "8.23.0"
