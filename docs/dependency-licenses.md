@@ -114,7 +114,7 @@ None of them is in the controller binary or any image. MPL-2.0 and CC0-1.0 are o
 | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) | 2.12.0 | pip from Git at a pinned commit, own virtualenv `/opt/skillspector` | Apache-2.0 |
 | [Semgrep CE](https://github.com/semgrep/semgrep) | 1.183.0 | PyPI, own virtualenv `/opt/semgrep` | LGPL-2.1-or-later |
 | Bandit, pip-audit | 1.9.4, 2.10.1 | PyPI | Apache-2.0 |
-| kubernetes (Python client) | 37.0.1 | PyPI | Apache-2.0 |
+| kubernetes (Python client) | 37.0.3 | PyPI | Apache-2.0 |
 | litellm | 1.93.2 | PyPI, a SkillEvaluator dependency | MIT |
 | [ORAS](https://github.com/oras-project/oras) | 1.4.0 | release binary, checksum-verified | Apache-2.0 |
 | [Gitleaks](https://github.com/gitleaks/gitleaks) | 8.30.1 | release binary, checksum-verified | MIT |
