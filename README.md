@@ -63,7 +63,7 @@ kubectl -n skill-ci get skillevals
 | [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | Live with/without-skill runs, lift scoring | 0.6.0 + [patch](skillevaluator-patch/) |
 | [Harbor framework](https://harborframework.com) | Runs agent trials | 0.24.0 (pinned by SkillEvaluator) |
 | [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | One sandbox per trial, warm pools | v1.0.12 |
-| [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts) | Prometheus and Grafana for the controller metrics (optional) | chart 92.10.1 |
+| [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts) | Prometheus and Grafana for the controller metrics (optional) | chart 93.11.0 |
 
 The controller, runner, sandbox image and chart always share one version. [deploy/versions.env](deploy/versions.env) is the single source of the versions for the install path, and `deploy/check-versions.sh` checks that `infra/Pulumi.yaml` uses the same ones.
 

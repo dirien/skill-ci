@@ -20,7 +20,7 @@ config:
     default: 8.14.1
   kubePrometheusStackVersion:
     type: string
-    default: 92.10.1
+    default: 93.11.0
   # The skill-ci release: OCI chart oci://ghcr.io/dirien/charts/skill-ci-controller and the controller,
   # runner and sandbox images of the same tag. Same value as SKILL_CI_VERSION in deploy/versions.env.
   skillCiVersion:

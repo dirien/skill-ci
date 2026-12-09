@@ -257,6 +257,8 @@ The stack is trimmed to Prometheus, the operator and Grafana. `deploy/manifests/
 that scrapes the controller's `/metrics` and the dashboard ConfigMap that Grafana's sidecar loads (label
 `grafana_dashboard`). Both are generated or checked by `deploy/generate.sh`, see [Versions](#versions-and-generated-files).
 
+Helm never upgrades the chart's Prometheus Operator CRDs. When `KUBE_PROMETHEUS_STACK_VERSION` moves to a new major on a cluster that already runs the stack, apply the CRDs of the new operator release first, as the chart's [UPGRADE.md](https://github.com/prometheus-community/helm-charts/blob/main/charts/kube-prometheus-stack/UPGRADE.md) lists for that major.
+
 Expected:
 
 ```text
