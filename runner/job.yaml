@@ -29,7 +29,7 @@ spec:
               value: claude-haiku-5-5
             # Optional: the agent CLI release. Without it the runner pins its default for the agent.
             - name: AGENT_VERSION
-              value: "2.1.292"
+              value: "2.1.332"
             - name: ATTEMPTS
               value: "1"
             # Optional: the generic sandbox image of the trials. Without it the runner uses the

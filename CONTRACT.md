@@ -201,11 +201,11 @@ The agent CLI is part of the sandbox image at the default pin below (an `AGENT_V
 
 | Agent | Default pin (no `AGENT_VERSION`) | Source |
 | --- | --- | --- |
-| `claude-code` | `2.1.292` | SkillEvaluator 0.6.0 (`_CLAUDE_CODE_VERSION`) |
-| `codex` | `0.161.0` | SkillEvaluator 0.6.0 (`_CODEX_VERSION`) |
-| `opencode` | `1.19.1` | skill-ci: SkillEvaluator pins none, so Harbor would install the latest release in every trial. 1.19.1 (npm `opencode-ai`, GitHub `anomalyco/opencode` v1.19.1) was published on 2026-10-15, at least two weeks before it was chosen (2026-10-30) |
+| `claude-code` | `2.1.332` | skill-ci (npm `@anthropic-ai/claude-code`, published 2026-11-24). SkillEvaluator 0.6.0 pins 2.1.292 (`_CLAUDE_CODE_VERSION`) |
+| `codex` | `0.172.0` | skill-ci (npm `@openai/codex`, published 2026-11-24). SkillEvaluator 0.6.0 pins 0.161.0 (`_CODEX_VERSION`) |
+| `opencode` | `1.19.6` | skill-ci (npm `opencode-ai`, published 2026-11-17). SkillEvaluator pins none, so Harbor would install the latest release in every trial |
 
-The runner passes the release to SkillEvaluator as `SKILLEVALUATOR_AGENT_VERSION`; `skillevaluator-patch/` hunk 7 makes `_harbor_agent_kwargs` use it for Harbor's `version` agent kwarg (replacing the pin of claude-code and codex, setting one for opencode). A runner test compares the claude-code and codex defaults with the installed SkillEvaluator's pins.
+Each default pin is the newest release that was at least two weeks old when it was chosen (2026-12-09), and the release `sandbox/Dockerfile` installs; a runner test compares the defaults with the Dockerfile. The runner passes the release to SkillEvaluator as `SKILLEVALUATOR_AGENT_VERSION`; `skillevaluator-patch/` hunk 7 makes `_harbor_agent_kwargs` use it for Harbor's `version` agent kwarg (replacing the pin of claude-code and codex, setting one for opencode).
 
 The release that ran is read from Harbor's trial results (`<run>/_harbor-jobs/<job>/<trial>/result.json`, `agent_info.version`) and reported as `agentVersion` in the termination message; when the jobs were not kept it is the requested release.
 
@@ -369,7 +369,7 @@ A SkillEval that names a profile (`spec.sandboxProfile`, copied from the model l
 | `spec.network.bundles` | the bundles above | Bundles a skill names as `@<name>` |
 | `spec.network.agentInstallHosts` | `[registry.npmjs.org, downloads.claude.ai]` | Hosts an agent install needs: npm for Codex and OpenCode, `downloads.claude.ai` for Claude Code |
 
-One controller flag stays, because it is a fact of the release image rather than a policy: `--preinstalled-agents` (default `claude-code@2.1.292,codex@0.161.0,opencode@1.19.1`, Helm `controller.preinstalledAgents`), the agent pins in the sandbox image. The flags `--network-default`, `--network-modes`, `--network-enforcement`, `--network-always-allow`, `--network-bundles`, `--agent-install-hosts` and `--default-sandbox-profile` of 0.9.0 are gone (an old argument list makes the controller exit with `flag provided but not defined`).
+One controller flag stays, because it is a fact of the release image rather than a policy: `--preinstalled-agents` (default `claude-code@2.1.332,codex@0.172.0,opencode@1.19.6`, Helm `controller.preinstalledAgents`), the agent pins in the sandbox image. The flags `--network-default`, `--network-modes`, `--network-enforcement`, `--network-always-allow`, `--network-bundles`, `--agent-install-hosts` and `--default-sandbox-profile` of 0.9.0 are gone (an old argument list makes the controller exit with `flag provided but not defined`).
 
 **When a change applies.** The controller reads the SkillCIConfig when it resolves a `Pending` run, right before its first Job. A run resolved after an edit uses the new settings; a run that is already `Running` or finished keeps its `spec.network` and its policy. The mode in `spec.network` is recorded once (`source: default` takes the `network.default` in force then) and is not changed by a later edit of `network.default`, but the allowed modes, bundles, hosts and enforcement are those in force when the run is resolved, so a recorded mode the platform no longer allows fails with `NotAllowed`.
 

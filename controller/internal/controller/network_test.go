@@ -76,6 +76,10 @@ func getPolicy(t *testing.T, c client.Client, name string) *unstructured.Unstruc
 	return u
 }
 
+// testPreinstalled are the agent pins the tests treat as preinstalled. They are fixed, so that a
+// bump of network.DefaultPreinstalledAgents (the sandbox image) does not change what the tests check.
+var testPreinstalled = []string{"claude-code@2.1.292", "codex@0.161.0", "opencode@1.19.1"}
+
 func TestPendingNetworkAndProfile(t *testing.T) {
 	codex := models.Model{Agent: "codex", AgentVersion: "0.161.0", Model: "openai/gpt-6.1-sol"}
 	tests := []struct {
@@ -247,7 +251,7 @@ func TestPendingNetworkAndProfile(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			p := tt.network
-			p.Bundles, p.Preinstalled, p.InstallHosts = network.DefaultBundles, network.DefaultPreinstalledAgents, network.DefaultAgentInstallHosts
+			p.Bundles, p.Preinstalled, p.InstallHosts = network.DefaultBundles, testPreinstalled, network.DefaultAgentInstallHosts
 			cfg := Config{MaxConcurrentJobs: 4, Thresholds: policy.DefaultThresholds(),
 				Platform: platform.Static(platform.Settings{Network: p, DefaultSandboxProfile: "default"})}
 			e := newEnv(t, cfg, 200, map[string][]harbor.Artifact{"acme": {{Digest: digestA, Tags: []string{"v1.0.0"}, Annotations: tt.annotations}}}, tt.objs...)

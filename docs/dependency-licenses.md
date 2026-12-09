@@ -129,9 +129,9 @@ The Debian packages (125) include git (GPL-2), patch (GPL-3+), curl (curl licens
 
 | Component | Version | License |
 | --- | --- | --- |
-| Claude Code (Anthropic) | 2.1.292 | Proprietary. Anthropic's `LICENSE.md` reads "© Anthropic PBC. All rights reserved. Use is subject to Anthropic's Commercial Terms of Service." The native binary is installed by `sandbox/install-agents.sh` into `/root/.local/share/claude/versions/`. Anthropic's license terms apply to it. |
-| [Codex CLI](https://github.com/openai/codex) (`@openai/codex` and `@openai/codex-linux-x64`) | 0.161.0 | Apache-2.0 |
-| [OpenCode](https://github.com/sst/opencode) (`opencode-ai`) | 1.19.1 | MIT. The platform packages `opencode-linux-x64` and `opencode-linux-x64-baseline` have no license field; the upstream repository is MIT. |
+| Claude Code (Anthropic) | 2.1.332 | Proprietary. Anthropic's `LICENSE.md` reads "© Anthropic PBC. All rights reserved. Use is subject to Anthropic's Commercial Terms of Service." The native binary is installed by `sandbox/install-agents.sh` into `/root/.local/share/claude/versions/`. Anthropic's license terms apply to it. |
+| [Codex CLI](https://github.com/openai/codex) (`@openai/codex` and `@openai/codex-linux-x64`) | 0.172.0 | Apache-2.0 |
+| [OpenCode](https://github.com/sst/opencode) (`opencode-ai`) | 1.19.6 | MIT. The platform packages `opencode-linux-x64` and `opencode-linux-x64-baseline` have no license field; the upstream repository is MIT. |
 | Node.js | 22.23.5 | MIT, with bundled components under their own licenses (Node.js `LICENSE`) |
 | npm, corepack (bundled with Node.js) | 10.9.9, 0.36.0 | Artistic-2.0, MIT |
 | [nvm](https://github.com/nvm-sh/nvm) | 0.41.0 | MIT |

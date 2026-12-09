@@ -17,6 +17,7 @@ All notable changes to skill-ci. The controller, runner, sandbox image and Helm 
   - Runner image: Semgrep 1.187.0 (was 1.183.0).
   - Runner image: SkillSpector v2.13.7 (was v2.12.0).
   - Sandbox image: nvm v0.41.0 and Node.js 22.23.5 (was v0.40.2 and 22.23.3).
+  - Agent CLIs in the sandbox image, which are also the runner defaults without `AGENT_VERSION`, the controller and chart `--preinstalled-agents` default and the seeded model list: Claude Code 2.1.332, Codex 0.172.0, OpenCode 1.19.6 (were 2.1.292, 0.161.0, 1.19.1). Claude Code and Codex no longer follow SkillEvaluator 0.6.0's own pins; the runner sets the release through `SKILLEVALUATOR_AGENT_VERSION` as before. A new release is a new model list entry: a cluster whose model list pins the old releases keeps running them, installed in each trial sandbox, until the list is edited.
 
 ## [0.12.1](https://github.com/dirien/skill-ci/releases/tag/v0.12.1) (2026-11-24)
 

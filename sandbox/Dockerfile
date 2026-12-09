@@ -11,9 +11,9 @@ FROM python:3.12.16-slim-bookworm
 
 ARG NVM_VERSION=v0.41.0
 ARG NODE_RELEASE=22.23.5
-ARG CLAUDE_CODE_VERSION=2.1.292
-ARG CODEX_VERSION=0.161.0
-ARG OPENCODE_VERSION=1.19.1
+ARG CLAUDE_CODE_VERSION=2.1.332
+ARG CODEX_VERSION=0.172.0
+ARG OPENCODE_VERSION=1.19.6
 
 # What the task Dockerfile installs (bash curl git jq ripgrep), plus what the agent installs
 # bring along in a trial (ca-certificates, coreutils for stdbuf, procps for pgrep).
