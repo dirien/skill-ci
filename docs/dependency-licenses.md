@@ -23,7 +23,7 @@ Each of these needs a license exception request when skill-ci applies to the CNC
 
 | Component | Where | License | Notes |
 | --- | --- | --- | --- |
-| Semgrep CE 1.183.0 | runner image (`/opt/semgrep`), installed from PyPI at build time | LGPL-2.1-or-later | A Tier 1 scanner of SkillEvaluator. The CNCF Governing Board approved LGPL-2.1-or-later for another project in October 2025. Making Semgrep optional would remove it from the image. |
+| Semgrep CE 1.187.0 | runner image (`/opt/semgrep`), installed from PyPI at build time | LGPL-2.1-or-later | A Tier 1 scanner of SkillEvaluator. The CNCF Governing Board approved LGPL-2.1-or-later for another project in October 2025. Making Semgrep optional would remove it from the image. |
 | certifi | runner image (all three Python environments), sandbox image | MPL-2.0 | Unmodified CA bundle. Approved for other CNCF projects; a blanket exception was recommended in February 2026. |
 | pathspec | runner image | MPL-2.0 | Approved for another CNCF project. |
 | tqdm | runner image, sandbox image | MPL-2.0 AND MIT | |
@@ -112,7 +112,7 @@ None of them is in the controller binary or any image. MPL-2.0 and CC0-1.0 are o
 | [Harbor framework](https://github.com/harbor-framework/harbor) | 0.24.0 | PyPI, a dependency of `harbor-agent-sandbox` and SkillEvaluator | Apache-2.0 |
 | harbor-agent-sandbox (this repository) | 0.1.0 | built from `harbor-agent-sandbox/` | Apache-2.0 |
 | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) | 2.12.0 | pip from Git at a pinned commit, own virtualenv `/opt/skillspector` | Apache-2.0 |
-| [Semgrep CE](https://github.com/semgrep/semgrep) | 1.183.0 | PyPI, own virtualenv `/opt/semgrep` | LGPL-2.1-or-later |
+| [Semgrep CE](https://github.com/semgrep/semgrep) | 1.187.0 | PyPI, own virtualenv `/opt/semgrep` | LGPL-2.1-or-later |
 | Bandit, pip-audit | 1.9.4, 2.10.1 | PyPI | Apache-2.0 |
 | kubernetes (Python client) | 37.0.3 | PyPI | Apache-2.0 |
 | litellm | 1.93.2 | PyPI, a SkillEvaluator dependency | MIT |
