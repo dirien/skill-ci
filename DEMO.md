@@ -36,9 +36,9 @@ Say this out loud:
 
 | Agent | Release | Model | Gates promotion? |
 | --- | --- | --- | --- |
-| `claude-code` | 2.1.292 | `claude-opus-5-5` | yes (`required: true`) |
-| `codex` | 0.161.0 | `openai/gpt-6.1-sol` | no |
-| `opencode` | 1.19.1 | `openrouter/qwen/qwen3.8-flash` | no |
+| `claude-code` | 2.1.332 | `claude-opus-5-5` | yes (`required: true`) |
+| `codex` | 0.172.0 | `openai/gpt-6.1-sol` | no |
+| `opencode` | 1.19.6 | `openrouter/qwen/qwen3.8-flash` | no |
 
 The Secret `llm-keys` needs `anthropic` (the judge, whatever agent runs, and Claude Code), `openai` (Codex) and `openrouter` (OpenCode). Without a key the run fails in seconds with the name of the missing key.
 
@@ -145,7 +145,7 @@ One hour before:
      -p '{"spec":{"network":{"agentInstallHosts":["registry.npmjs.org","downloads.claude.ai"]}}}'
    ```
 
-6. The model list is the pinned one (Claude Code 2.1.292).
+6. The model list is the pinned one (Claude Code 2.1.332).
 
    ```bash
    kubectl -n skill-ci get cm skill-ci-models -o jsonpath='{.data.models\.yaml}' | grep -A1 'agent: claude-code'
@@ -210,11 +210,11 @@ Point at three things:
 The reason in words, for a question:
 
 ```bash
-kubectl -n skill-ci get skilleval k8s-incident-triage-v1-2-0-claude-code-2-1-292-claude-opus-5-5 \
+kubectl -n skill-ci get skilleval k8s-incident-triage-v1-2-0-claude-code-2-1-332-claude-opus-5-5 \
   -o jsonpath='{.status.conditions[?(@.type=="Regressed")].message}{"\n"}'
 ```
 
-Expected (2026-11-03):
+Expected (2026-11-03, on Claude Code 2.1.292; the entry now reads 2.1.332):
 
 ```text
 claude-code@2.1.292/claude-opus-5-5 scores 0.59 with v1.2.0, stable v1.1.0 scored 0.87: difference -0.27, 95% CI [-0.35, -0.19] (tolerance 0.05)

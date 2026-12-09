@@ -62,8 +62,8 @@ body:
       description: Kubernetes version and distribution, Agent Sandbox version, goharbor version, CNI (Cilium or another), and the network mode of the skill.
       placeholder: |
         Kubernetes: 1.36 on DOKS
-        Agent Sandbox: v1.0.9
-        goharbor: 2.15.4
+        Agent Sandbox: v1.0.12
+        goharbor: 2.15.5
         CNI: Cilium
         Network mode: allowlist
     validations:

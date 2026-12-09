@@ -4,22 +4,22 @@
 FROM python:3.12.16-slim-bookworm
 
 ARG SKILLEVALUATOR_VERSION=v0.6.0
-ARG ORAS_VERSION=1.3.0
-ARG ORAS_SHA256=6cdc692f929100feb08aa8de584d02f7bcc30ec7d88bc2adc2054d782db57c64
-ARG KUBERNETES_VERSION=37.0.1
+ARG ORAS_VERSION=1.4.0
+ARG ORAS_SHA256=d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1
+ARG KUBERNETES_VERSION=37.0.3
 # Tier 1 scanners. SkillEvaluator needs all of them on PATH for trustworthy evidence: a missing or
 # crashing scanner leaves the run "incomplete". Bandit and pip-audit come with its [security] extra.
 ARG GITLEAKS_VERSION=8.30.1
 ARG GITLEAKS_SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-ARG SKILLSPECTOR_VERSION=v2.12.0
-ARG SKILLSPECTOR_COMMIT=c7958a3268d9498644b22edb75d0f051bbc8cbfc
-ARG SEMGREP_VERSION=1.183.0
+ARG SKILLSPECTOR_VERSION=v2.13.7
+ARG SKILLSPECTOR_COMMIT=c323ad4c43e3c8f2de051572cc25b2711d11e648
+ARG SEMGREP_VERSION=1.187.0
 ARG BANDIT_VERSION=1.9.4
 ARG PIP_AUDIT_VERSION=2.10.1
 # Network flows of the trial pods from Hubble Relay (runner/flows.py, HUBBLE_SERVER). The checksum
 # is the release's hubble-linux-amd64.tar.gz.sha256sum.
-ARG HUBBLE_VERSION=1.20.2
-ARG HUBBLE_SHA256=03f248a50cad11e728bf9383382392c57148fd6a19853ad359fb7598dae29312
+ARG HUBBLE_VERSION=1.20.4
+ARG HUBBLE_SHA256=78ed68bd56d244bf2691ae4ba186d78e87e6814df58573d6de6089d0e5d7ddd8
 
 # Nodes are linux/amd64.
 RUN apt-get update && apt-get install -y --no-install-recommends git curl patch ca-certificates \
@@ -36,7 +36,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git curl patch 
  && rm /tmp/oras.tgz /tmp/gitleaks.tgz /tmp/hubble.tgz
 
 # SkillSpector and Semgrep pin conflicting click versions, so each gets its own virtualenv.
-# SkillEvaluator finds both on PATH. SkillSpector is pinned to the v2.12.0 commit.
+# SkillEvaluator finds both on PATH. SkillSpector is pinned to the v2.13.7 commit.
 RUN python -m venv /opt/skillspector \
  && /opt/skillspector/bin/pip install --no-cache-dir "git+https://github.com/NVIDIA/SkillSpector.git@${SKILLSPECTOR_COMMIT}" \
  && ln -s /opt/skillspector/bin/skillspector /usr/local/bin/skillspector \

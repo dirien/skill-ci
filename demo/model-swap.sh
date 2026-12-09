@@ -55,7 +55,7 @@ current() {
 case "${mode}" in
 add)
   models="$(cat "${base}"
-    printf '  - agent: claude-code\n    agentVersion: "2.1.292"\n    model: claude-sonnet-5-5\n    required: false\n')"
+    printf '  - agent: claude-code\n    agentVersion: "2.1.332"\n    model: claude-sonnet-5-5\n    required: false\n')"
   ;;
 swap)
   models="$(edit swap "" <"${base}")"

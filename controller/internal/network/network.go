@@ -70,7 +70,7 @@ var DefaultBundles = map[string][]string{
 }
 
 // DefaultPreinstalledAgents are the agent@version pins the sandbox image ships.
-var DefaultPreinstalledAgents = []string{"claude-code@2.1.292", "codex@0.161.0", "opencode@1.19.1"}
+var DefaultPreinstalledAgents = []string{"claude-code@2.1.332", "codex@0.172.0", "opencode@1.19.6"}
 
 // DefaultAgentInstallHosts are the hosts an agent install needs: Harbor installs
 // Codex and OpenCode with npm, and Claude Code with the bootstrap script from

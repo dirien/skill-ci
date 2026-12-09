@@ -14,6 +14,11 @@ import pytest
 
 import skill_eval
 
+# The default agent releases (the sandbox image pins), for assertions that expect the default.
+CLAUDE_PIN = skill_eval.DEFAULT_AGENT_VERSIONS["claude-code"]
+CODEX_PIN = skill_eval.DEFAULT_AGENT_VERSIONS["codex"]
+OPENCODE_PIN = skill_eval.DEFAULT_AGENT_VERSIONS["opencode"]
+
 ENV = {
     "SKILL_REF": "harbor.example/skills/acme@sha256:abc",
     "SKILL_NAME": "acme",
@@ -131,7 +136,7 @@ GOOD_PAYLOAD = {
     "lift": 0.59,
     "agent": "claude-code",
     "model": "claude-haiku-5-5",
-    "agentVersion": "2.1.292",
+    "agentVersion": CLAUDE_PIN,
     "report": REPORT,
     "tiers": TIERS_OK,
     "publication": "passed",
@@ -1172,7 +1177,7 @@ def test_attach_command(termination, monkeypatch):
     assert annotations == [
         "skillci.dev/model=claude-haiku-5-5",
         "skillci.dev/agent=claude-code",
-        "skillci.dev/agent-version=2.1.292",
+        f"skillci.dev/agent-version={CLAUDE_PIN}",
         "skillci.dev/lift=+0.59",
         "skillci.dev/publication=passed",
         f"skillci.dev/trials={TRIALS}",
@@ -1510,11 +1515,11 @@ def test_tier3_names_the_llm_provider(termination, monkeypatch):
 @pytest.mark.parametrize(
     ("env", "expected"),
     [
-        ({}, "2.1.292"),
-        ({"AGENT": "codex"}, "0.161.0"),
-        ({"AGENT": "opencode"}, "1.19.1"),
+        ({}, CLAUDE_PIN),
+        ({"AGENT": "codex"}, CODEX_PIN),
+        ({"AGENT": "opencode"}, OPENCODE_PIN),
         ({"AGENT": "codex", "AGENT_VERSION": "0.170.1"}, "0.170.1"),
-        ({"AGENT_VERSION": ""}, "2.1.292"),
+        ({"AGENT_VERSION": ""}, CLAUDE_PIN),
         ({"AGENT": "gemini"}, ""),
     ],
 )
@@ -1533,12 +1538,20 @@ def test_bad_agent_version(version):
         skill_eval.load_config({**ENV, "AGENT_VERSION": version})
 
 
-def test_default_pins_match_skillevaluator():
-    """The claude-code and codex defaults are the pins SkillEvaluator ships."""
-    harbor_runner = pytest.importorskip("skillevaluator.tier3.harbor.runner")
-    assert skill_eval.DEFAULT_AGENT_VERSIONS["claude-code"] == harbor_runner._CLAUDE_CODE_VERSION
-    assert skill_eval.DEFAULT_AGENT_VERSIONS["codex"] == harbor_runner._CODEX_VERSION
-    assert "opencode" not in harbor_runner._HARBOR_AGENT_KWARGS  # upstream leaves it unpinned
+def test_default_pins_are_the_sandbox_image_releases():
+    """Each default is the release sandbox/Dockerfile preinstalls, so a trial never installs it."""
+    dockerfile = (Path(__file__).parents[2] / "sandbox" / "Dockerfile").read_text()
+    args = dict(
+        line.removeprefix("ARG ").split("=", 1)
+        for line in dockerfile.splitlines()
+        if line.startswith("ARG ") and "=" in line
+    )
+    pins = {
+        "claude-code": args["CLAUDE_CODE_VERSION"],
+        "codex": args["CODEX_VERSION"],
+        "opencode": args["OPENCODE_VERSION"],
+    }
+    assert pins == skill_eval.DEFAULT_AGENT_VERSIONS
 
 
 def test_agent_version_reaches_skillevaluator(termination, monkeypatch):
@@ -1554,10 +1567,10 @@ def test_agent_version_reaches_skillevaluator(termination, monkeypatch):
 @pytest.mark.parametrize(
     ("trial_versions", "expected"),
     [
-        (["2.1.292", "2.1.292"], "2.1.292"),
-        (["2.1.299", "2.1.299", "2.1.292"], "2.1.299"),  # the trials win over the request
-        (["unknown", "not a version"], "2.1.292"),  # unusable values fall back to the request
-        ([], "2.1.292"),  # jobs not kept
+        ([CLAUDE_PIN, CLAUDE_PIN], CLAUDE_PIN),
+        (["2.1.299", "2.1.299", CLAUDE_PIN], "2.1.299"),  # the trials win over the request
+        (["unknown", "not a version"], CLAUDE_PIN),  # unusable values fall back to the request
+        ([], CLAUDE_PIN),  # jobs not kept
     ],
 )
 def test_agent_version_is_what_the_trials_ran(trial_versions, expected, termination, monkeypatch):
@@ -1573,7 +1586,7 @@ def test_rejected_run_reports_the_requested_agent_version(termination, monkeypat
     fake = FakeRun(GOOD, gate=TIER2_FAILED)
     monkeypatch.setattr(skill_eval.subprocess, "run", fake)
     assert skill_eval.main() == 0
-    assert termination()["agentVersion"] == "2.1.292"
+    assert termination()["agentVersion"] == CLAUDE_PIN
 
 
 def test_codex_gets_the_openai_endpoint(termination, monkeypatch):
@@ -1587,10 +1600,10 @@ def test_codex_gets_the_openai_endpoint(termination, monkeypatch):
     env = fake.envs["validate"]
     assert env["OPENAI_BASE_URL"] == "https://api.openai.com/v1"
     assert env["SKILL_EVAL_LLM_PROVIDER"] == "anthropic"
-    assert env["SKILLEVALUATOR_AGENT_VERSION"] == "0.161.0"
+    assert env["SKILLEVALUATOR_AGENT_VERSION"] == CODEX_PIN
     evaluator = fake.validates()[-1]
     assert evaluator[evaluator.index("--agent-model") + 1] == "codex=openai/gpt-6.1-sol"
-    assert termination()["agentVersion"] == "0.161.0"
+    assert termination()["agentVersion"] == CODEX_PIN
 
 
 def test_codex_keeps_a_custom_endpoint(monkeypatch):
@@ -1611,7 +1624,7 @@ def test_opencode_native_anthropic_route(monkeypatch):
     assert route == skill_eval.AgentRoute("anthropic/claude-sonnet-5-5")
     env = skill_eval.tool_env({**environ, "ANTHROPIC_API_KEY": "a"})
     assert "SKILLEVALUATOR_OPENCODE_GATEWAY" not in env
-    assert env["SKILLEVALUATOR_AGENT_VERSION"] == "1.19.1"
+    assert env["SKILLEVALUATOR_AGENT_VERSION"] == OPENCODE_PIN
 
 
 def test_opencode_gateway_route():
@@ -1747,7 +1760,7 @@ def test_opencode_gateway_run(termination, monkeypatch):
     assert evaluator[evaluator.index("--agent-model") + 1] == "opencode=openai/gpt-oss:120b"
     message = termination()
     assert message["model"] == "ollama-cloud/gpt-oss:120b"
-    assert message["agentVersion"] == "1.19.1"
+    assert message["agentVersion"] == OPENCODE_PIN
     assert fake.envs["validate"]["SKILL_EVAL_LLM_PROVIDER"] == "anthropic"
 
 
@@ -1804,7 +1817,7 @@ def test_bundle_is_attached_before_the_report(termination, monkeypatch, modules)
     assert annotations_of(bundle) == [
         f"skillci.dev/eval={EVAL_NAME}",
         "skillci.dev/agent=claude-code",
-        "skillci.dev/agent-version=2.1.292",
+        f"skillci.dev/agent-version={CLAUDE_PIN}",
         "skillci.dev/model=claude-haiku-5-5",
         "skillci.dev/trials-schema=1",
         "skillci.dev/redaction=v1",

@@ -9,10 +9,14 @@ import (
 	"github.com/dirien/skill-ci/controller/api/v1alpha1"
 )
 
+// testPreinstalled are the agent pins the tests treat as preinstalled. They are fixed, so that a
+// bump of DefaultPreinstalledAgents (the sandbox image) does not change what the tests check.
+var testPreinstalled = []string{"claude-code@2.1.292", "codex@0.161.0", "opencode@1.19.1"}
+
 func defaultPolicy() Policy {
 	return Policy{
 		Bundles:      DefaultBundles,
-		Preinstalled: DefaultPreinstalledAgents,
+		Preinstalled: testPreinstalled,
 		InstallHosts: DefaultAgentInstallHosts,
 	}
 }

@@ -9,15 +9,15 @@ The model list is the ConfigMap `skill-ci-models`, key `models.yaml`. The contro
 ```yaml
 models:
   - agent: claude-code
-    agentVersion: "2.1.292"
+    agentVersion: "2.1.332"
     model: claude-opus-5-5
     required: true
   - agent: codex
-    agentVersion: "0.161.0"
+    agentVersion: "0.172.0"
     model: openai/gpt-6.1-sol
     required: false
   - agent: opencode
-    agentVersion: "1.19.1"
+    agentVersion: "1.19.6"
     model: openrouter/qwen/qwen3.8-flash
     required: false
 ```
@@ -36,11 +36,11 @@ Pin every entry to keep runs comparable. An unpinned entry and a pinned one are 
 
 | Agent | Pinned release | Model | Needs in `llm-keys` |
 | --- | --- | --- | --- |
-| `claude-code` | 2.1.292 (SkillEvaluator's pin) | `claude-opus-5-5` | `anthropic` |
-| `codex` | 0.161.0 (SkillEvaluator's pin) | `openai/<id>` | `openai`, optionally `openai-base-url` |
-| `opencode` | 1.19.1 (skill-ci's pin: upstream pins none, 1.19.1 was published on 2026-10-15) | `ollama-cloud/gpt-oss:120b`, `anthropic/<model>`, ... | `ollama` (or `openrouter`, `nvidia`, `anthropic`) |
+| `claude-code` | 2.1.332 | `claude-opus-5-5` | `anthropic` |
+| `codex` | 0.172.0 | `openai/<id>` | `openai`, optionally `openai-base-url` |
+| `opencode` | 1.19.6 | `ollama-cloud/gpt-oss:120b`, `anthropic/<model>`, ... | `ollama` (or `openrouter`, `nvidia`, `anthropic`) |
 
-The sandbox image ships these three releases. An `agentVersion` that differs from the pin is installed in each trial sandbox (Codex and OpenCode with npm, Claude Code with its bootstrap script from `downloads.claude.ai`), which is slower, so `TIMEOUT_MULTIPLIER` on the runner matters for it, and with network mode `none` or `allowlist` the run also gets the `SkillCIConfig` `network.agentInstallHosts`. The controller learns the preinstalled releases from `--preinstalled-agents` (Helm `controller.preinstalledAgents`).
+Each is the newest release that was at least two weeks old when it was chosen (2026-12-09); for Claude Code and Codex it replaces the release SkillEvaluator 0.6.0 pins (2.1.292 and 0.161.0), and for OpenCode, which upstream leaves unpinned, it sets one. The sandbox image ships these three releases. An `agentVersion` that differs from the pin is installed in each trial sandbox (Codex and OpenCode with npm, Claude Code with its bootstrap script from `downloads.claude.ai`), which is slower, so `TIMEOUT_MULTIPLIER` on the runner matters for it, and with network mode `none` or `allowlist` the run also gets the `SkillCIConfig` `network.agentInstallHosts`. The controller learns the preinstalled releases from `--preinstalled-agents` (Helm `controller.preinstalledAgents`).
 
 A new agent version is a new entry, so bumping a version evaluates every `beta` and `stable` digest on it again. Results stay per entry: the regression gate compares a candidate with the stable version on the same `agent@version/model`, never across harnesses.
 

@@ -49,7 +49,7 @@ spec:
             - --leader-elect=false
             # Platform settings (network modes, default SandboxProfile) live in the SkillCIConfig default
             # (manager/skillciconfig.yaml); this flag only names what the sandbox image ships.
-            - --preinstalled-agents=claude-code@2.1.292,codex@0.161.0,opencode@1.19.1
+            - --preinstalled-agents=claude-code@2.1.332,codex@0.172.0,opencode@1.19.6
           env:
             - name: HARBOR_USERNAME
               valueFrom:

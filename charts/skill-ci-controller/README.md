@@ -157,7 +157,7 @@ keys are rejected.
 | `controller.maxRetries` | `1` | `--max-retries`: fresh Jobs after an infrastructure failure, 0 disables; needs controller image 0.4.1 or newer |
 | `controller.dryRun` | `false` | `--dry-run` |
 | `controller.leaderElect` | `false` | `--leader-elect` |
-| `controller.preinstalledAgents` | `[claude-code@2.1.292, codex@0.161.0, opencode@1.19.1]` | `--preinstalled-agents`: agent pins the sandbox image of this release ships (a fact of the image, kept as a flag). An entry on another `agentVersion` gets the SkillCIConfig `network.agentInstallHosts`. Needs controller image 0.9.0 or newer |
+| `controller.preinstalledAgents` | `[claude-code@2.1.332, codex@0.172.0, opencode@1.19.6]` | `--preinstalled-agents`: agent pins the sandbox image of this release ships (a fact of the image, kept as a flag). An entry on another `agentVersion` gets the SkillCIConfig `network.agentInstallHosts`. Needs controller image 0.9.0 or newer |
 | `controller.network`, `controller.defaultSandboxProfile` | unset | Removed in 0.10.0 and ignored (NOTES.txt warns). The settings live in the SkillCIConfig `default`, seeded from `config.*` |
 | `config.create` | `true` | Create the SkillCIConfig `default` when it does not exist yet. Seed only: see "Configuration lives in SkillCIConfig and SandboxProfile". Needs controller image 0.10.0 or newer |
 | `config.defaultSandboxProfile` | `default` | Seed of `spec.defaultSandboxProfile`: the SandboxProfile of a model list entry without `sandboxProfile`; when it does not exist, runs start a bare Sandbox per trial |

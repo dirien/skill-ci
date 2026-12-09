@@ -68,12 +68,12 @@ REDACTED_ENV = (
     "SKILL_EVAL_EMBEDDING_API_KEY",
     "AWS_BEARER_TOKEN_BEDROCK",
 )
-# The agent CLI release each agent runs when the Job names none (AGENT_VERSION). claude-code and
-# codex are the pins SkillEvaluator 0.6.0 ships (tier3/harbor/runner.py: _CLAUDE_CODE_VERSION,
-# _CODEX_VERSION; a test compares them). Upstream pins no OpenCode release, so Harbor would
-# install the latest one per trial; 1.19.1 (npm opencode-ai, GitHub anomalyco/opencode v1.19.1,
-# published 2026-10-15) is the newest release that was at least two weeks old on 2026-10-30.
-DEFAULT_AGENT_VERSIONS = {"claude-code": "2.1.292", "codex": "0.161.0", "opencode": "1.19.1"}
+# The agent CLI release each agent runs when the Job names none (AGENT_VERSION): the releases the
+# sandbox image ships (sandbox/Dockerfile; a test compares them). Each is the newest npm release
+# that was at least two weeks old on 2026-12-09. They replace SkillEvaluator 0.6.0's own pins
+# (claude-code 2.1.292, codex 0.161.0) through SKILLEVALUATOR_AGENT_VERSION (patch hunk 7), and
+# set one for OpenCode, which upstream leaves unpinned so that Harbor installs the latest release.
+DEFAULT_AGENT_VERSIONS = {"claude-code": "2.1.332", "codex": "0.172.0", "opencode": "1.19.6"}
 # A version reaches `npm install -g pkg@<version>` in every sandbox: letters, digits, dot, dash,
 # underscore only, which is also a valid Kubernetes label value.
 AGENT_VERSION_PATTERN = re.compile(r"^[A-Za-z0-9]([A-Za-z0-9._-]{0,61}[A-Za-z0-9])?$")
