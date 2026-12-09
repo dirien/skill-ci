@@ -16,6 +16,7 @@ All notable changes to skill-ci. The controller, runner, sandbox image and Helm 
   - Runner image: hubble CLI 1.20.4 (was 1.20.2).
   - Runner image: Semgrep 1.187.0 (was 1.183.0).
   - Runner image: SkillSpector v2.13.7 (was v2.12.0).
+  - Sandbox image: nvm v0.41.0 and Node.js 22.23.5 (was v0.40.2 and 22.23.3).
 
 ## [0.12.1](https://github.com/dirien/skill-ci/releases/tag/v0.12.1) (2026-11-24)
 

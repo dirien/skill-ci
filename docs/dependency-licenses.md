@@ -31,7 +31,7 @@ Each of these needs a license exception request when skill-ci applies to the CNC
 | regex | runner image (system and `/opt/skillspector`), sandbox image | Apache-2.0 AND CNRI-Python | |
 | numpy, scipy | runner image (`/opt/skillspector`, numpy only), sandbox image | BSD-3-Clause for the packages; the wheels bundle libgfortran (GPL-3.0-or-later WITH GCC-exception-3.1), libquadmath (LGPL-2.1-or-later) and OpenBLAS (BSD-3-Clause); numpy also declares 0BSD, MIT, Zlib and CC0-1.0 parts | CC0-1.0, the GCC runtime exception and LGPL-2.1 are not on the allowlist. |
 | pillow | sandbox image | MIT-CMU | |
-| npm (bundled with Node.js 22.23.3) | sandbox image | Artistic-2.0 | Part of the Node.js distribution that nvm installs. |
+| npm (bundled with Node.js 22.23.5) | sandbox image | Artistic-2.0 | Part of the Node.js distribution that nvm installs. |
 | SkillEvaluator Unicode data | runner image, inside SkillEvaluator | Unicode-3.0 | `publication_text.py` contains Unicode 15.1 and 17.0.0 data (SkillEvaluator `THIRD_PARTY_NOTICES.md`). |
 | Debian packages of the base images | all three images | mixed, including GPL-2, GPL-3.0-or-later, LGPL and MPL-2.0 | Operating system packages, see below. |
 
@@ -132,9 +132,9 @@ The Debian packages (125) include git (GPL-2), patch (GPL-3+), curl (curl licens
 | Claude Code (Anthropic) | 2.1.292 | Proprietary. Anthropic's `LICENSE.md` reads "© Anthropic PBC. All rights reserved. Use is subject to Anthropic's Commercial Terms of Service." The native binary is installed by `sandbox/install-agents.sh` into `/root/.local/share/claude/versions/`. Anthropic's license terms apply to it. |
 | [Codex CLI](https://github.com/openai/codex) (`@openai/codex` and `@openai/codex-linux-x64`) | 0.161.0 | Apache-2.0 |
 | [OpenCode](https://github.com/sst/opencode) (`opencode-ai`) | 1.19.1 | MIT. The platform packages `opencode-linux-x64` and `opencode-linux-x64-baseline` have no license field; the upstream repository is MIT. |
-| Node.js | 22.23.3 | MIT, with bundled components under their own licenses (Node.js `LICENSE`) |
+| Node.js | 22.23.5 | MIT, with bundled components under their own licenses (Node.js `LICENSE`) |
 | npm, corepack (bundled with Node.js) | 10.9.9, 0.36.0 | Artistic-2.0, MIT |
-| [nvm](https://github.com/nvm-sh/nvm) | 0.40.2 | MIT |
+| [nvm](https://github.com/nvm-sh/nvm) | 0.41.0 | MIT |
 | ragas and its dependencies (the verifier packages that SkillEvaluator's task Dockerfile installs) | ragas 0.4.3 | Apache-2.0, with 101 Python distributions in total |
 
 The Python distributions are almost all Apache-2.0, MIT or BSD. The exceptions are certifi, orjson, tqdm, regex, numpy, scipy and pillow (see the summary). The Debian packages (130) include bash and coreutils (GPL-3+), git (GPL-2), procps (GPL-2+ and LGPL-2.1+), ripgrep (MIT or Unlicense), jq (MIT) and curl (curl license).

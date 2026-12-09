@@ -9,8 +9,8 @@
 # Build context: sandbox/. Published as ghcr.io/dirien/skill-ci-sandbox:<release> (linux/amd64).
 FROM python:3.12.16-slim-bookworm
 
-ARG NVM_VERSION=v0.40.2
-ARG NODE_RELEASE=22.23.3
+ARG NVM_VERSION=v0.41.0
+ARG NODE_RELEASE=22.23.5
 ARG CLAUDE_CODE_VERSION=2.1.292
 ARG CODEX_VERSION=0.161.0
 ARG OPENCODE_VERSION=1.19.1
