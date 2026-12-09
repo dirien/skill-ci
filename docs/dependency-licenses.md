@@ -150,7 +150,7 @@ The chart `oci://ghcr.io/dirien/charts/skill-ci-controller` is part of this repo
 | Component | Version | License |
 | --- | --- | --- |
 | [goharbor](https://github.com/goharbor/harbor) and its [Helm chart](https://github.com/goharbor/harbor-helm) | 2.15.4, chart 1.19.4 | Apache-2.0 |
-| [kubernetes-sigs Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | v1.0.9 | Apache-2.0 |
+| [kubernetes-sigs Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | v1.0.12 | Apache-2.0 |
 | [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts) (optional) | chart 92.10.1 | Apache-2.0 for the chart and Prometheus; the Grafana it deploys is AGPL-3.0 |
 | ORAS and curl toolbox images | v1.3.0, 8.14.1 | Apache-2.0, curl license |
 | [Cilium](https://github.com/cilium/cilium) (optional, installed by the cluster operator) | | Apache-2.0 |

@@ -5,6 +5,8 @@ All notable changes to skill-ci. The controller, runner, sandbox image and Helm 
 ## Unreleased
 
 - Reporting UI: lint with Oxlint (`oxlint --type-aware`, rules in `ui/.oxlintrc.json`) instead of ESLint and typescript-eslint, and typecheck with TypeScript 7.0.2. typescript-eslint supports TypeScript below 6.1 only. The migrated rules cover ESLint's recommended set and all 43 rules of typescript-eslint's `recommendedTypeChecked`; `react/no-danger` replaces the `no-restricted-syntax` ban on `dangerouslySetInnerHTML`. Lint runs in under a second.
+- Hand-pinned versions that Dependabot does not update, each on the newest release that was at least 14 days old on 2026-12-09:
+  - Agent Sandbox v1.0.12 (was v1.0.9).
 
 ## [0.12.1](https://github.com/dirien/skill-ci/releases/tag/v0.12.1) (2026-11-24)
 

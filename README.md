@@ -20,7 +20,7 @@ What a skill does for an agent depends on the agent, its release and the model, 
 skill-ci runs on any conformant Kubernetes cluster. The Pulumi program in [infra/](infra/) creates a reference cluster on DigitalOcean (DOKS), but nothing in the controller, the runner or the chart depends on DigitalOcean.
 
 - Kubernetes 1.30 or newer for the full install in [deploy/README.md](deploy/README.md). The controller chart itself declares `kubeVersion: >=1.27.0-0`. The reference DOKS cluster runs the newest 1.36 patch release.
-- [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) v1.0.9, CRDs and controller, installed from its `sandbox-with-extensions.yaml` release manifest. Without the extensions CRDs (`SandboxTemplate`, `SandboxWarmPool`, `SandboxClaim`) every trial starts a bare `Sandbox` instead of a warm pod.
+- [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) v1.0.12, CRDs and controller, installed from its `sandbox-with-extensions.yaml` release manifest. Without the extensions CRDs (`SandboxTemplate`, `SandboxWarmPool`, `SandboxClaim`) every trial starts a bare `Sandbox` instead of a warm pod.
 - A Harbor (goharbor) registry that the controller and the runner Jobs can reach, with a project `skills` and a `PUSH_ARTIFACT` webhook policy pointing at the controller. The defaults assume Harbor in the cluster at `http://harbor.harbor.svc.cluster.local` (`controller.harborUrl`). [deploy/README.md](deploy/README.md) installs Harbor chart 1.19.4 and a Job that creates the project and the webhook.
 - In the controller namespace: the Secrets `harbor-credentials`, `harbor-pull`, `harbor-webhook` (optional) and `llm-keys`, and the model list ConfigMap `skill-ci-models`. `llm-keys` needs at least the key `anthropic`, because Anthropic is the judge of every run. Keys for OpenAI, OpenRouter, Ollama Cloud and NVIDIA are optional and add Codex and OpenCode models.
 - Outbound internet access from the nodes to GHCR and the LLM APIs. All images are public on GHCR, and nothing builds images in the cluster.
@@ -62,7 +62,7 @@ kubectl -n skill-ci get skillevals
 | [ORAS](https://oras.land) | Pushes, pulls and tags skills | 1.3.0 |
 | [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | Live with/without-skill runs, lift scoring | 0.6.0 + [patch](skillevaluator-patch/) |
 | [Harbor framework](https://harborframework.com) | Runs agent trials | 0.24.0 (pinned by SkillEvaluator) |
-| [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | One sandbox per trial, warm pools | v1.0.9 |
+| [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | One sandbox per trial, warm pools | v1.0.12 |
 | [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts) | Prometheus and Grafana for the controller metrics (optional) | chart 92.10.1 |
 
 The controller, runner, sandbox image and chart always share one version. [deploy/versions.env](deploy/versions.env) is the single source of the versions for the install path, and `deploy/check-versions.sh` checks that `infra/Pulumi.yaml` uses the same ones.

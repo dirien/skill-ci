@@ -14,7 +14,7 @@ Two projects share the name Harbor. In these docs "Harbor" is the goharbor regis
 | SkillEvaluator 0.6.0 + [patch](../skillevaluator-patch/) | inside the runner | Static and security checks, deduplication, live with/without-skill trials, lift and publication assessment |
 | Harbor framework | inside the runner | Runs the agent trials for SkillEvaluator |
 | [harbor-agent-sandbox](../harbor-agent-sandbox/) | inside the runner | Harbor framework environment that runs each trial as an Agent Sandbox `Sandbox` from the sandbox image |
-| Agent Sandbox v1.0.9 | namespace `agent-sandbox-system` | Turns a `Sandbox` or a `SandboxClaim` on a warm pool into a trial pod |
+| Agent Sandbox v1.0.12 | namespace `agent-sandbox-system` | Turns a `Sandbox` or a `SandboxClaim` on a warm pool into a trial pod |
 | skill-ci sandbox image | every trial pod | Python, the verifier packages and the Claude Code, Codex and OpenCode CLIs at their pins |
 | Cilium (optional) | the CNI | Enforces the network mode of a run through a `CiliumNetworkPolicy` |
 | Prometheus, Grafana, an OTLP backend (optional) | anywhere | Collect and show the `skillci_*` metrics |
