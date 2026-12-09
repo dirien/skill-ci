@@ -18,8 +18,8 @@ ARG BANDIT_VERSION=1.9.4
 ARG PIP_AUDIT_VERSION=2.10.1
 # Network flows of the trial pods from Hubble Relay (runner/flows.py, HUBBLE_SERVER). The checksum
 # is the release's hubble-linux-amd64.tar.gz.sha256sum.
-ARG HUBBLE_VERSION=1.20.2
-ARG HUBBLE_SHA256=03f248a50cad11e728bf9383382392c57148fd6a19853ad359fb7598dae29312
+ARG HUBBLE_VERSION=1.20.4
+ARG HUBBLE_SHA256=78ed68bd56d244bf2691ae4ba186d78e87e6814df58573d6de6089d0e5d7ddd8
 
 # Nodes are linux/amd64.
 RUN apt-get update && apt-get install -y --no-install-recommends git curl patch ca-certificates \

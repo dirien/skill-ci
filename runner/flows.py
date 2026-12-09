@@ -8,7 +8,7 @@ the runner first asks the relay for its status (``hubble status``, 10 s), then s
     hubble observe --server $HUBBLE_SERVER --timeout 10s --follow --output jsonpb \\
         --label sandbox.users.io/skillci-eval=<SKILLEVAL_NAME>
 
-These are the flags of the hubble CLI pinned in runner/Dockerfile (v1.20.2): ``--server``,
+These are the flags of the hubble CLI pinned in runner/Dockerfile (v1.20.4): ``--server``,
 ``--timeout`` (dial timeout), ``-f/--follow``, ``-o/--output jsonpb`` and ``-l/--label``, which
 matches flows whose source or destination endpoint carries the label. ``jsonpb`` writes one
 ``GetFlowsResponse`` per line on stdout (``flow`` or ``lost_events``) in proto3 JSON with proto

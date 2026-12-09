@@ -1,8 +1,8 @@
 """Tests for flows.py: per-trial network sections from recorded ``hubble observe -o jsonpb``.
 
-The flow lines follow what the pinned hubble CLI (v1.20.2) printed against the reference
-cluster's Hubble Relay (Cilium 1.19.8): proto3 JSON with proto field names, one
-``GetFlowsResponse`` per line. ``RECORDED_REPLY`` and ``RECORDED_EGRESS`` are real lines
+The flow lines follow what the hubble CLI v1.20.2 (the pin when they were recorded) printed
+against the reference cluster's Hubble Relay (Cilium 1.19.8): proto3 JSON with proto field names,
+one ``GetFlowsResponse`` per line. ``RECORDED_REPLY`` and ``RECORDED_EGRESS`` are real lines
 (abridged: no ``node_labels``, documentation IPs for the public ones); the trial flows are
 built from the egress line with the labels, flags and L7 parts a trial pod's flows carry.
 """

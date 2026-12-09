@@ -13,6 +13,7 @@ All notable changes to skill-ci. The controller, runner, sandbox image and Helm 
   - curl image of the toolbox and the Harbor setup Job 8.23.0 (was 8.14.1).
   - Runner image: ORAS 1.4.0 (was 1.3.0).
   - Runner image: kubernetes Python client 37.0.3 (was 37.0.1).
+  - Runner image: hubble CLI 1.20.4 (was 1.20.2).
 
 ## [0.12.1](https://github.com/dirien/skill-ci/releases/tag/v0.12.1) (2026-11-24)
 
